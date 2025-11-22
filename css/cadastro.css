@@ -1,0 +1,224 @@
+:root {
+    --bg: #f7fafc;
+    --card: #fff;
+    --accent: #2563eb;
+    --muted: #6b7280;
+    --radius: 25px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+    background: linear-gradient(180deg, #f1f5f9, var(--bg));
+    background-image: url('../utils/mario.gif');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow-y: scroll !important;
+}
+
+.link {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all .1s;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+.wrap {
+    width: 100%;
+    max-width: 980px;
+    background: var(--card);
+    background-color: transparent;
+    border-radius: var(--radius);
+    box-shadow: 0 0 10px rgba(0, 0, 0, .5);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    backdrop-filter: blur(5px);
+    animation: fadein 1s ease-in-out;
+}
+
+.info {
+    padding: 28px;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.06), rgba(99, 102, 241, 0.03));
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.info h2 {
+    margin: 0;
+    color: var(--accent);
+}
+
+.info p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+form {
+    padding: 24px;
+    display: grid;
+    gap: 14px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.full {
+    grid-column: 1/-1;
+}
+
+
+.field {
+    position: relative;
+}
+
+
+input,
+select {
+    width: 100%;
+    padding: 16px 12px 6px;
+    border-radius: 10px;
+    border: 1px solid #e6e9ef50;
+    background: transparent;
+    font-size: 14px;
+    color: grey;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.08);
+    border-color: rgba(37, 99, 235, 0.28);
+}
+
+label {
+    position: absolute;
+    left: 12px;
+    top: 14px;
+    color: var(--muted);
+    font-size: 13px;
+    background: transparent;
+    padding: 0 6px;
+    pointer-events: none;
+    transition: all .16s;
+}
+
+input:focus+label,
+input:not(:placeholder-shown)+label,
+select:focus+label,
+select:not([value=""])+label {
+    transform: translateY(-56%) scale(.92);
+    top: 6px;
+    color: var(--accent);
+    font-size: 12px;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+}
+
+i {
+    font-size: 20px;
+    transition: ease-in-out 0.3s;
+}
+
+#musicControl {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background-color: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 9999;
+    transition: background-color 0.3s ease-in-out;
+}
+
+#musicControl:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+#musicControl i {
+    font-size: 20px;
+    color: white;
+}
+
+button.btn,
+.ghost {
+    background: var(--accent);
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 600;
+    transition: ease-in-out background .1s;
+}
+
+button.btn:hover,
+.ghost:hover {
+    background: #1e40af;
+    cursor: pointer;
+}
+
+.small {
+    font-size: 15px;
+    color: var(--muted);
+}
+
+@keyframes fadein {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media (max-width:900px) {
+    .wrap {
+        grid-template-columns: 1fr;
+    }
+
+    .info {
+        display: none;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+}

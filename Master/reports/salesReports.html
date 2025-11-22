@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- tabulator CSS -->
+  <link href="https://unpkg.com/tabulator-tables@5.6.0/dist/css/tabulator.min.css" rel="stylesheet">
+
+  <!-- Font Awesome CDN - CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<link rel="shortcut icon" href="/utils/master.png" type="image/x-icon">
+  <link rel="stylesheet" href="../css/sales.css">
+  <link rel="stylesheet" href="../css/master.css" />
+  <link rel="stylesheet" href="../css/users.css">
+
+  <title>Vendas | Relatório</title>
+</head>
+
+<body>
+
+
+
+  <header>
+    <div class="info-header">
+      <div class="logo">
+        <h3 class="glitch" data-text="NS">NS</h3>
+      </div>
+      <div class="icons-header">
+        <i class="fa-solid fa-expand"></i>
+      </div>
+    </div>
+    <div style="align-items: center" class="info-header">
+      <i class="fa-solid fa-bell not"></i>
+      <i class="fa-solid fa-envelope mail"></i>
+      <i class="fa-solid fa-user icon"></i>
+    </div>
+
+    <!-- Botão hambúrguer (visível apenas no mobile) -->
+    <button class="hamburger" id="hamburger">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </header>
+
+  <!--FIM HEADER-->
+
+  <section class="main">
+    <div class="sidebar">
+      <h3>Navegação</h3>
+      <a class="sidebar-active" href="../master.html"><i class="fa-solid fa-chart-simple icon-dash"></i> Dashboard</a>
+      <br />
+      <hr />
+
+      <h3>Relatórios</h3>
+      <a href="userReports.html"><i class="fas fa-users"></i> Usuários</a>
+      <a href="productReports.html"><i class="fas fa-clipboard-list"></i> Produtos</a>
+      <a href="salesReports.html"><i class="fas fa-chart-bar"></i> Vendas</a>
+      <a href="orders.html"><i class="fas fa-shopping-cart"></i> Pedidos</a>
+      <br />
+      <hr />
+
+      <h3>Sistema</h3>
+      <a href="../system/logs.html"><i class="fas fa-list-alt"></i> Logs do Sistema</a>
+      <br />
+      <hr />
+
+      <h3>Feedback</h3>
+      <a href="../feedback/faq.html"><i class="fas fa-info-circle"></i> FAQ</a>
+      <br />
+      <hr />
+
+      <h3>Documentação</h3>
+      <a href="../documentation/help.html"><i class="fas fa-book"></i> Ajuda</a>
+      <a href="../documentation/about.html"><i class="fa-solid fa-circle-exclamation"></i> Sobre</a>
+      <br />
+      <hr />
+
+      <h3>Logout</h3>
+      <a href="#"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </div>
+
+    <!--FIM SIDEBAR-->
+
+    <div class="content">
+      <div class="titulo-secao">
+        <h2>Relatório de Vendas</h2>
+        <br />
+        <hr />
+        <div class="opc">
+          <p><i class="fas fa-chart-bar"></i> / Relatório de vendas</p>
+
+          <div class="search-container">
+            <div class="search">
+              <input type="text" id="searchSales" name="search" placeholder="Pesquisar venda">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+      <br>
+      <br>
+
+      <div id="sales-table" class="sales-table"></div>
+
+    </div>
+
+    <!-- Modals -->
+
+    <!-- Edição de produto -->
+
+    <dialog id="editSaleDialog" class="productDialog">
+
+      <h1 class="faUser">
+        <i class="fa-solid fa-cart-plus"></i>
+      </h1>
+
+      <form>
+        <input type="text" name="name" placeholder="Nome">
+        <input type="text" name="description" placeholder="Descrição">
+        <input type="text" name="price" placeholder="Preço">
+
+        <div class="dt_gen">
+
+          <select name="plataforma">
+            <option value="PlayStation">PlayStation</option>
+            <option value="Xbox">Xbox</option>
+            <option value="Nintendo Switch">Nintendo Switch</option>
+            <option value="PC">PC</option>
+          </select>
+
+          <select name="genero">
+            <option value="Ação">Ação</option>
+            <option value="Aventura">Aventura</option>
+            <option value="Corrida">Corrida</option>
+            <option value="Esporte">Esporte</option>
+            <option value="Estratégia">Estratégia</option>
+            <option value="RPG">RPG</option>
+            <option value="Terror">Terror</option>
+          </select>
+
+        </div>
+
+        <input type="text" name="stock" placeholder="Estoque">
+        <input type="date" name="date" placeholder="Data" value="">
+      </form>
+
+      <div class="divButtons">
+        <button type="button" class="close" onclick="this.closest('dialog').close()">Fechar</button>
+        <button type="button" class="save">Salvar</button>
+      </div>
+
+    </dialog>
+
+    <!--  ------------------ SEÇÃO DE SCRIPTS -------------------- -->
+
+
+    <!-- Tabulator JS -->
+    <script src="https://unpkg.com/tabulator-tables@5.6.0/dist/js/tabulator.min.js"></script>
+
+    <script src="../js/sidebar.js"></script>
+  <script src="../js/transition.js"></script>
+    <script src="../js/sales.js"></script>
+
+    <!-- Font Awesome CDN - JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js" crossorigin="anonymous"
+      referrerpolicy="no-referrer"></script>
+
+
+</body>
+
+</html>
